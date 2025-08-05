@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fantasy Football Live Score Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f7f7f7;
+    }
+    h1 {
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #eee;
+    }
+    input, select, button {
+      padding: 8px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Fantasy Football Weekly Score Tracker</h1>
+  <form id="playerForm">
+    <label>Week:
+      <input type="number" id="week" required />
+    </label>
+    <label>Player Name:
+      <input type="text" id="playerName" required />
+    </label>
+    <label>Passing Yards:
+      <input type="number" id="passYards" />
+    </label>
+    <label>Passing TDs:
+      <input type="number" id="passTDs" />
+    </label>
+    <label>INTs:
+      <input type="number" id="ints" />
+    </label>
+    <label>Rushing Yards:
+      <input type="number" id="rushYards" />
+    </label>
+    <label>Rushing TDs:
+      <input type="number" id="rushTDs" />
+    </label>
+    <button type="submit">Add Player</button>
+  </form>
+
+  <table id="scoreTable">
+    <thead>
+      <tr>
+        <th>Week</th>
+        <th>Player</th>
+        <th>Passing Yards</th>
+        <th>Passing TDs</th>
+        <th>INTs</th>
+        <th>Rushing Yards</th>
+        <th>Rushing TDs</th>
+        <th>Fantasy Points</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    function calculateFantasyPoints(pYds, pTDs, ints, rYds, rTDs) {
+      return (
+        (pYds / 25) +
+        (pTDs * 4) -
+        (ints * 2) +
+        (rYds / 10) +
+        (rTDs * 6)
+      ).toFixed(1);
+    }
+
+    document.getElementById("playerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const week = document.getElementById("week").value;
+      const playerName = document.getElementById("playerName").value;
+      const passYards = parseInt(document.getElementById("passYards").value) || 0;
+      const passTDs = parseInt(document.getElementById("passTDs").value) || 0;
+      const ints = parseInt(document.getElementById("ints").value) || 0;
+      const rushYards = parseInt(document.getElementById("rushYards").value) || 0;
+      const rushTDs = parseInt(document.getElementById("rushTDs").value) || 0;
+
+      const fantasyPoints = calculateFantasyPoints(passYards, passTDs, ints, rushYards, rushTDs);
+
+      const table = document.getElementById("scoreTable").querySelector("tbody");
+      const row = table.insertRow();
+
+      row.innerHTML = `
+        <td>${week}</td>
+        <td>${playerName}</td>
+        <td>${passYards}</td>
+        <td>${passTDs}</td>
+        <td>${ints}</td>
+        <td>${rushYards}</td>
+        <td>${rushTDs}</td>
+        <td>${fantasyPoints}</td>
+      `;
+
+      document.getElementById("playerForm").reset();
+    });
+  </script>
+</body>
+</html>
